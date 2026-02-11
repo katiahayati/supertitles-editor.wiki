@@ -52,7 +52,7 @@ me: now there are two. I want zero.
 
 Rinse and repeat for a few rounds. 
 
-It also gave me insight on how the one non-technical founder I worked with probably viewed my friend and I, his "programming grunts". He probably resented our explanations of what we were doing just as much as I was starting to resent Claude's, when all I wanted was for it to fix the damn bug. And he probably resented us for not being the willing worker Claude was, sycophantically eager to scrap what it had just spent half an hour doing.
+It also gave me insight on how the one non-technical founder I worked with probably viewed my friend and me, his "programming grunts". He probably resented our explanations of what we were doing just as much as I was starting to resent Claude's, when all I wanted was for it to fix the damn bug. And he probably resented us for not being the willing worker Claude was, sycophantically eager to scrap what it had just spent half an hour doing.
 
 Somewhere in the long hours I spent on this I also decided I didn't want the continuous PDF view anymore. Claude made a huge mess taking it out. It actually refused (!) initially to take out the dead code, and I had to insist. It complained that it was "really tedious" (!!!!). It finally said "there are just a few untouched pieces left", and I wish I had pushed more, because the next few hours literally every weird bug had to do with dead continuous-page code.
 
