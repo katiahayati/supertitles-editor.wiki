@@ -72,3 +72,13 @@ For the conclusion of the saga I decided to record a demo video of the end to en
 
 Low on credits, I told it to just take it out.
 
+## To conclude
+
+I am pleasantly surprised I ended up with something that actually works, is actually useful, and got done in a day. The process was expensive (I think I spent around $60-70, it's hard to know because I don't know how many credits I started with) and uniquely stressful. As the day wore on it felt less and less like I was talking to a magician and more and more like I was talking to a dangerously semi-competent, extremely junior engineer. 
+
+If I'm completely honest, I'll be doing it again. I regularly think "Wouldn't it be great if I had this one simple app for my phone that would just..." and then don't make the app because I don't want to take the time to figure out Android development. I think that being an experienced developer who doesn't know anything about a particular domain and doesn't want to learn is a very nice use case for AI. I know enough to prevent it from completely going off the rails, and it knows all the nitty-gritty I don't. 
+
+My 9 year old asked me at dinner "Can I make myself an app with AI???!!!!" and honestly -- I don't know! It's not clear to me what skills are needed to do this successfully. I'm reasonably certain that if I had just described the whole app in one go and expected Claude to just write it it would not have gone well. But beyond breaking up the problem into chunks, and catching obvious design disasters, did I actually use any of my experience? I'm not sure, and I actually would love to run a test where my kid tells me what to prompt and I do it.
+
+But first I'll have to refill the credits.
+
