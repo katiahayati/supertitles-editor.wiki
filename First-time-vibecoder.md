@@ -56,6 +56,19 @@ It also gave me insight on how the one non-technical founder I worked with proba
 
 Somewhere in the long hours I spent on this I also decided I didn't want the continuous PDF view anymore. Claude made a huge mess taking it out. It actually refused (!) initially to take out the dead code, and I had to insist. It complained that it was "really tedious" (!!!!). It finally said "there are just a few untouched pieces left", and I wish I had pushed more, because the next few hours literally every weird bug had to do with dead continuous-page code.
 
+Also somewhere in here was my first credit refill. This is where it hit me that I was spending real money on this. Now every time Claude introduced a bug I started thinking "why am I paying you for this" (which is also, I'm sure, a thought that crossed the non-technical founder's mind often). The money aspect really started to taint how I viewed every interaction.
+
 ### The end in sight: the recital manager
 
 Finally it was time to put it all together: arranging supertitle sets into a recital. It was later in the evening by this point and my brain felt like it was leaking out of my eyes. It was getting really stressful. Every addition brought obscure, seemingly completely unrelated bugs, and the test suite I had asked for failed to catch any of them. I had to do complete testing every single time I asked for any minor change, and stuff would keep breaking in baroque ways. 
+
+Finally everything worked, but the UI was so programmer-y I was pretty sure no one but me would ever use the app. I asked Claude to fix the UI and make it more Google Docs-y. It made some very reasonable decisions without my spelling out everything, but boy was everything super buggy and brittle for a while.
+
+More credit refills and more bitterness. Finally though, the whole thing worked end to end, with some "infelicities", There was also something that smelled like a serious bug, but that I could get around, but I called it done for the night.
+
+### The next morning cleanup
+
+For the conclusion of the saga I decided to record a demo video of the end to end usage of the tool. That predictably uncovered some bugs, which I had to do one last credit refill to fix. And wouldn't you know it, the CI workflow Claude added fails in github every single time, even after it told me (twice) it was fixed now. 
+
+Low on credits, I told it to just take it out.
+
