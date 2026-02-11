@@ -26,6 +26,36 @@ I got most of this done in a (long) day. I prompted Claude to write code the sam
 
 ### Beginnings: the PDF annotator
 
-I started by having Claude write me a tool to load a PDF, annotate it, and export the annotations. That worked surprisingly well. It made some reasonable (albeit very programmer-y) UI decisions and the code worked reasonably well out of the gate. I initially had in mind that I would link annotations to slides by a unique ID, so I asked Claude to attach a unique ID to each annotation, but not display it in the output. This was a decision I would come to regret later. 
+I started by having Claude write me a tool to load a PDF, annotate it, and export the annotations. That worked surprisingly well. It made some reasonable (albeit very programmer-y) UI decisions and the code worked reasonably well out of the gate. I initially had in mind that I would link annotations to slides by a unique ID, so I asked Claude to attach a unique ID to each annotation, but not display it in the output. This was a decision I would come to regret later. I also asked Claude to make me a paginated view AND a continuous view, with a button to toggle between them. I am foreshadowing here.
+
+Anyway, it all worked fine. I did have to tell Claude how to store and represent the data. I didn't give it a lot of detail, but suggested keeping a json file of annotations separately from the PDF. Claude did a reasonable job with this.
 
 After that was all done, maybe an hour or two total, I had Claude write a Python script to take my previously annotated score for the song cycle I'd already sung (with added cue numbers), remove the cue numbers, and generate an annotation data file instead. It took a bit of doing but that worked. I was very optimistic by that point.
+
+### A willing servant: the slides editor
+
+Emboldened, I thought "let's write a basic slides editor". First I asked Claude to just do that. It was... basic. Then I asked it to "use Reveal.js", and it had to figure out what I meant by that. But it dutifully rewrote the slide exporter to generate Reveal.js presentations, which was very nice. I still had the problem, though, that the editor was not very usable. So I asked Claude to "use slidev". It cheerfully scrapped all the reveal stuff and "used slidev", but kept the basic editor. This is where I learned about skills, because the slidev team have a published set of skills for Claude to learn about the tool. So I taught Claude about slidev and asked it to use the included editor. Claude cheerfully complied, without once grousing that I had it build an editor I was now scrapping. It turned out the slidev editor was too heavyweight for my purposes. So I asked Claude to scrap slidev and go back to reveal.
+
+This is the point where a human dev would have murdered me, but Claude whizzed and hummed and scrapped its work again, all in a few minutes. This is where I started feeling the strain of the methodology though. On the one hand I was a god emperor and enjoyed it; on the other hand, it turns out that Claude is not very good at cleanly removing code, and it reinvented its own wheel with reveal instead of just restoring from an earlier commit. I started thinking of Claude as an overeager junior developer that had to be supervised a bit more closely than I thought.
+
+### Straining at the seams: the supertitles manager
+
+This is where I started enjoying myself a lot less: the part of the project where we linked the presentation with the annotated PDF. It didn't seem conceptually all that different to me, but Claude started adding a ton of bugs with every prompt. Most of my interactions became of the form: 
+
+```
+me: there are three scrollbars and I want none.
+Claude: **bzt bzt** okay! Scrollbars should be gone!!
+me: there's still three
+Claude: **bzt bzt** oh I see! blah blah blah okay try it now!
+me: now there are two. I want zero.
+```
+
+Rinse and repeat for a few rounds. 
+
+It also gave me insight on how the one non-technical founder I worked with probably viewed my friend and I, his "programming grunts". He probably resented our explanations of what we were doing just as much as I was starting to resent Claude's, when all I wanted was for it to fix the damn bug. And he probably resented us for not being the willing worker Claude was, sycophantically eager to scrap what it had just spent half an hour doing.
+
+Somewhere in the long hours I spent on this I also decided I didn't want the continuous PDF view anymore. Claude made a huge mess taking it out. It actually refused (!) initially to take out the dead code, and I had to insist. It complained that it was "really tedious" (!!!!). It finally said "there are just a few untouched pieces left", and I wish I had pushed more, because the next few hours literally every weird bug had to do with dead continuous-page code.
+
+### The end in sight: the recital manager
+
+Finally it was time to put it all together: arranging supertitle sets into a recital. It was later in the evening by this point and my brain felt like it was leaking out of my eyes. It was getting really stressful. Every addition brought obscure, seemingly completely unrelated bugs, and the test suite I had asked for failed to catch any of them. I had to do complete testing every single time I asked for any minor change, and stuff would keep breaking in baroque ways. 
